@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>แอป MEDI-LAMP</title>
+<meta name="claude:search" content="แอปมือถือต้นแบบของเครื่อง MEDI-LAMP ผู้ใช้กรอกรหัสตัวอย่าง เริ่มการตรวจ ดูอุณหภูมิ เวลา และสัญญาณสามหลอด แล้วอ่านผลกับประวัติ ใช้ข้อมูลจำลอง หน้าจอสีม่วงชมพู">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1029);--ink:light-dark(#24143a,#f6eefb);--soft:light-dark(#fbe6ee,#372040);--line:light-dark(#d9c5dc,#5d4468);--vio:#46237a;--act:light-dark(#46237a,#ffb3cf);--on:light-dark(#fff,#2a1240);--hot:light-dark(#b8145a,#ff8dba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Anuphan,"Noto Sans Thai",Thonburi,Loma,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:25px;line-height:1.35}
+main,.w{max-width:560px;margin:auto;padding-inline:18px}main{padding-block:22px 48px}
+button,input,select{font:inherit;color:inherit}button{min-height:48px;cursor:pointer;border:0;border-radius:10px;padding:8px 18px}
+.go{width:100%;background:var(--act);color:var(--on);font-weight:700;font-size:19px;min-height:56px;margin-top:20px}.sub{background:var(--soft)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.q{font-size:15px;opacity:.82}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:var(--vio);color:#fff}header .w{padding-block:16px 0}h1{font-size:32px;line-height:1.2}
+.demo{background:#ffb3cf;color:#24143a;font-weight:600;font-size:15px}.demo .w{padding-block:7px}
+nav{display:flex;gap:4px;margin-top:12px}nav button{flex:1;border-radius:10px 10px 0 0;background:transparent;color:#fff}nav button[aria-current=page]{background:var(--bg);color:var(--ink);font-weight:700}</style>
+<header><div class="w"><h1>MEDI-LAMP</h1><nav><button id="n-test">ตรวจ</button><button id="n-hist">ประวัติ</button></nav></div></header>
+<div class="demo"><div class="w" style="padding-block:7px">โหมดสาธิต ข้อมูลและผลทั้งหมดเป็นการจำลอง ยังไม่ได้ต่อกับเครื่อง</div></div>
+<main>
+<style>label{display:block;font-weight:600;margin-top:18px}input,select{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
+.slots{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slots li{background:var(--soft);border-radius:10px;padding:12px 8px;text-align:center;font-size:15px;line-height:1.4}.slots b{display:block;font-size:17px}
+.tube{display:block;margin:10px auto;width:34px;height:74px;border:2.5px solid var(--ink);border-radius:4px 4px 17px 17px;overflow:hidden;position:relative}.tube i{position:absolute;inset:auto 0 0;background:var(--hot);height:0;transition:height .3s}</style>
+<section id="s-new"><h2>เริ่มการตรวจใหม่</h2>
+<label for="sid">รหัสตัวอย่าง</label><input id="sid" maxlength="20" autocomplete="off"><p class="q">ใช้รหัสแทนชื่อผู้รับการตรวจ</p>
+<label for="sc">ผลที่ต้องการสาธิต</label><select id="sc"><option value="pos">พบสารพันธุกรรมเป้าหมาย</option><option value="neg">ไม่พบ</option><option value="inv">แปลผลไม่ได้ (ตัวควบคุมไม่ผ่าน)</option></select>
+<ol class="slots"><li><b>ช่อง 1</b>ตัวอย่าง</li><li><b>ช่อง 2</b>ควบคุมบวก</li><li><b>ช่อง 3</b>ควบคุมลบ</li></ol>
+<p id="err" role="alert" style="color:var(--hot);font-weight:600"></p><button class="go" id="start">เริ่มตรวจ</button></section>
+
+<style>.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.read div{background:var(--vio);color:#fff;border-radius:10px;padding:14px}.read b{display:block;font-size:clamp(30px,9vw,42px);line-height:1.2;font-variant-numeric:tabular-nums}.bar{height:10px;background:var(--soft);border-radius:5px;margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--hot)}</style>
+<section id="s-run" hidden><h2 id="phase"></h2><p class="q" id="rid"></p>
+<div class="read"><div>อุณหภูมิ<b id="temp"></b></div><div>เวลาที่เหลือ<b id="left"></b></div></div><div class="bar"><i id="prog"></i></div>
+<ol class="slots" id="tubes"></ol><p class="q" style="margin-top:12px">การสาธิตย่อเวลา 60 นาทีเหลือประมาณ 20 วินาที</p><button class="go sub" id="stop" style="color:var(--ink)">ยกเลิก</button></section>
+
+<style>.res{background:var(--vio);color:#fff;border-radius:12px;padding:24px 20px}.res h2{font-size:32px}.res p{margin-top:8px}</style>
+<section id="s-res" hidden><div class="res" role="status"><p style="margin:0" id="r-id"></p><h2 id="r-t"></h2><p id="r-d"></p></div><ol class="slots" id="r-s"></ol>
+<p style="margin-top:16px">ผลนี้ใช้เพื่อการศึกษา ห้ามใช้แทนการวินิจฉัยของแพทย์</p><button class="go" id="again">ตรวจตัวอย่างใหม่</button></section>
+
+<style>#list{list-style:none;padding:0;margin:14px 0 0}#list button{width:100%;text-align:left;background:none;border-radius:0;border-top:1.5px solid var(--line);padding:12px 2px;display:flex;justify-content:space-between;gap:12px}#list span{overflow-wrap:anywhere}#list small{display:block;font-size:14px;opacity:.8}</style>
+<section id="s-hist" hidden><h2>ประวัติการตรวจ</h2><label for="find">ค้นหารหัสตัวอย่าง</label><input id="find" type="search" autocomplete="off"><p id="none" style="margin-top:16px"></p><ul id="list"></ul><button id="clear" class="sub" style="margin-top:14px">ลบประวัติทั้งหมด</button><p class="q" style="margin-top:12px">ประวัติเก็บอยู่ในเบราว์เซอร์ของโทรศัพท์เครื่องนี้เท่านั้น</p></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),K='medilamp-demo',NAMES=['ตัวอย่าง','ควบคุมบวก','ควบคุมลบ'],LEN=20000;
+const TXT={pos:['พบ','พบสัญญาณในหลอดตัวอย่าง และตัวควบคุมทั้งสองผ่าน'],neg:['ไม่พบ','ไม่พบสัญญาณในหลอดตัวอย่าง และตัวควบคุมทั้งสองผ่าน'],inv:['แปลผลไม่ได้','ตัวควบคุมไม่ผ่าน ต้องตรวจซ้ำด้วยหลอดชุดใหม่']};
+const END={pos:[88,92,4],neg:[5,91,4],inv:[6,7,4]};
+let hist=[],view='new',run=null,shown=null,timer=0,sure=0;
+try{hist=JSON.parse(localStorage.getItem(K))||[]}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(hist))}catch{}};
+// กติกาแปลผล: ตัวควบคุมบวกต้องขึ้น และตัวควบคุมลบต้องไม่ขึ้น
+const judge=s=>s[1]<50||s[2]>=50?'inv':s[0]>=50?'pos':'neg';
+const tubes=(s,done)=>NAMES.map((n,i)=>`<li><b>ช่อง ${i+1}</b>${n}<span class="tube"><i style="height:${s[i]}%"></i></span>${done?(s[i]>=50?'พบสัญญาณ':'ไม่พบสัญญาณ'):Math.round(s[i])+'%'}</li>`).join('');
+const nextId=()=>'S'+String(hist.length+1).padStart(3,'0');
+const show=v=>{view=v;for(const x of['new','run','res','hist'])$('s-'+x).hidden=x!==v;$('n-test').toggleAttribute('aria-current',0);$('n-hist').removeAttribute('aria-current');$(v==='hist'?'n-hist':'n-test').setAttribute('aria-current','page');if(v==='hist')draw();snap()};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({view,run,shown,sid:$('sid').value,sc:$('sc').value}));
+const result=r=>{shown=r;$('r-id').textContent=r.id+' · '+new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});const k=judge(r.s);$('r-t').textContent=TXT[k][0];$('r-d').textContent=TXT[k][1];$('r-s').innerHTML=tubes(r.s,1);show('res')};
+const tick=()=>{if(!run)return;const p=Math.min(1,(Date.now()-run.t)/LEN),h=Math.min(1,p/.15),q=Math.max(0,(p-.15)/.85),e=END[run.sc];
+ $('phase').textContent=h<1?'กำลังอุ่นเครื่อง':'กำลังทำปฏิกิริยา';$('temp').textContent=(h<1?28+37*h:65+Math.sin(p*60)*.3).toFixed(1)+'°C';
+ const l=Math.round(3600*(1-q));$('left').textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');$('prog').style.width=p*100+'%';
+ $('tubes').innerHTML=tubes(e.map(x=>x/(1+Math.exp(-(q-.5)*14))));
+ if(p>=1){clearInterval(timer);const r={id:run.id,at:Date.now(),s:e};run=null;hist.unshift(r);save();result(r)}};
+const go=()=>{$('rid').textContent='รหัสตัวอย่าง '+run.id;show('run');tick();clearInterval(timer);timer=setInterval(tick,200)};
+const draw=()=>{const f=$('find').value.trim().toLowerCase(),a=hist.filter(r=>r.id.toLowerCase().includes(f));$('list').replaceChildren(...a.map(r=>{const li=document.createElement('li'),b=document.createElement('button'),x=document.createElement('span'),d=document.createElement('small'),y=document.createElement('b');x.textContent=r.id;d.textContent=new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});x.append(d);y.textContent=TXT[judge(r.s)][0];b.append(x,y);b.onclick=()=>result(r);li.append(b);return li}));$('none').textContent=a.length?'':hist.length?'ไม่พบรหัสนี้':'ยังไม่มีประวัติ เริ่มตรวจครั้งแรกได้ที่แท็บตรวจ';$('clear').hidden=!hist.length;sure=0;$('clear').textContent='ลบประวัติทั้งหมด'};
+$('start').onclick=()=>{const id=$('sid').value.trim();if(!id){$('err').textContent='กรุณากรอกรหัสตัวอย่าง';$('sid').focus();return}$('err').textContent='';run={id,sc:$('sc').value,t:Date.now()};go()};
+$('stop').onclick=()=>{clearInterval(timer);run=null;show('new')};
+$('again').onclick=()=>{$('sid').value=nextId();show('new')};
+$('n-test').onclick=()=>run?go():show('new');$('n-hist').onclick=()=>show('hist');$('find').oninput=draw;$('sid').oninput=$('sc').onchange=snap;
+$('clear').onclick=()=>{if(!sure){sure=1;$('clear').textContent='แตะอีกครั้งเพื่อยืนยันการลบ';return}hist=[];save();$('sid').value=nextId();draw()};
+const boot=d=>{$('sid').value=d?.sid||nextId();if(d?.sc)$('sc').value=d.sc;run=d?.run||null;if(run)go();else if(d?.view==='res'&&d.shown)result(d.shown);else show(d?.view==='hist'?'hist':'new')};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script></body></html>

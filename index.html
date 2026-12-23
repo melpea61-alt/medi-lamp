@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>รู้จักเครื่อง MEDI-LAMP</title>
+<meta name="claude:search" content="หน้าแนะนำเครื่อง MEDI-LAMP ต้นแบบระบบตรวจคัดกรองสารพันธุกรรมมาลาเรียด้วยเทคนิค LAMP ผู้ชมสแกน QR แล้วอ่านหลักการ วิธีทำงาน และข้อควรระวัง หน้าเว็บสีม่วงชมพูพร้อมรูปเครื่องจริง ใช้เป็นหน้าแนะนำผลิตภัณฑ์หรือโครงงานวิทยาศาสตร์">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1029);--ink:light-dark(#24143a,#f6eefb);--pink:light-dark(#fbdbe7,#3d1f3f);--vio:#46237a;--hot:light-dark(#b8145a,#ff8dba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Anuphan,"Noto Sans Thai",Thonburi,Loma,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,68px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(27px,4vw,38px);line-height:1.3;margin-bottom:22px}h3{font-size:21px;line-height:1.4}
+a{color:inherit;text-underline-offset:4px}
+</style></head><body>
+<style>
+header{background:var(--vio);color:#fff}
+header .in{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;max-width:none}
+.t{padding:clamp(28px,5vw,72px) max(5vw,18px);align-self:center}
+h1{font-size:clamp(40px,6vw,52px);line-height:1.1}
+.t p{margin-top:16px;font-size:19px;max-width:32em}
+header img{display:block;width:100%;height:100%;max-height:640px;object-fit:cover}
+@media(max-width:640px){header .in{grid-template-columns:1fr}header img{height:46vh;object-position:50% 62%;order:-1}.t{padding-block:26px 34px}}
+</style>
+<header><div class="in"><div class="t"><h1>MEDI-LAMP</h1><p>ต้นแบบเครื่องตรวจคัดกรองสารพันธุกรรมของปรสิตมาลาเรีย ทำงานคู่กับแอปบนโทรศัพท์มือถือ</p></div>
+<img src="device.jpg" alt="เครื่อง MEDI-LAMP ในกระเป๋าสีดำ เปิดฝา เห็นแผงสีขาวที่มีช่องสามช่อง"></div></header>
+
+<style>.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.steps li{background:var(--pink);padding:22px 20px 26px}.steps p{margin-top:6px;font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}</style>
+<section class="band"><div class="in"><h2>เครื่องทำงานอย่างไร</h2>
+<ol class="steps">
+<li><h3>ใส่หลอดปฏิกิริยา</h3><p>หลอดมีตัวอย่างและน้ำยา LAMP ที่เตรียมไว้แล้ว</p></li>
+<li><h3>ให้ความร้อนคงที่</h3><p>เครื่องคุมอุณหภูมิเพื่อเพิ่มปริมาณสารพันธุกรรมเป้าหมาย</p></li>
+<li><h3>อ่านผล</h3><p>เครื่องตรวจสัญญาณที่เปลี่ยนไปจากปฏิกิริยา</p></li>
+<li><h3>ส่งเข้าแอป</h3><p>ออกแบบให้ส่งผลผ่าน Bluetooth เพื่อแสดงและเก็บประวัติ</p></li>
+</ol></div></section>
+
+<style>.why{background:var(--vio);color:#fff}.why .in{display:grid;grid-template-columns:auto 1fr;gap:20px 48px;align-items:center}
+.big{font-size:clamp(76px,15vw,150px);font-weight:700;line-height:1;color:#ffb3cf}.why p+p{margin-top:12px}.why h2{margin-bottom:12px}
+@media(max-width:640px){.why .in{grid-template-columns:1fr}}</style>
+<section class="band why"><div class="in"><div class="big">65°C</div><div><h2>LAMP ใช้อุณหภูมิเดียว</h2>
+<p>LAMP ย่อมาจาก Loop-mediated isothermal amplification เป็นเทคนิคเพิ่มปริมาณ DNA โดยไม่ต้องสลับร้อนเย็นเป็นรอบแบบ PCR งานวิจัยต้นฉบับทำปฏิกิริยาที่ 65°C ประมาณหนึ่งชั่วโมง</p>
+<p><a href="https://academic.oup.com/nar/article/28/12/e63/2359194">อ่านงานวิจัยของ Notomi และคณะ ปี 2000</a></p></div></div></section>
+
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}.two ul{margin:0;padding-left:1.2em}.two li+li{margin-top:10px}.two li::marker{color:var(--hot)}
+@media(max-width:700px){.two{grid-template-columns:1fr}}</style>
+<section class="band"><div class="in two">
+<div><h2>แอปช่วยอะไร</h2><ul><li>แสดงผลการตรวจบนโทรศัพท์มือถือ</li><li>เก็บประวัติการตรวจเป็นข้อมูลดิจิทัล</li><li>ลดการจดบันทึกด้วยมือ</li></ul><p style="margin-top:16px">แอปอยู่ระหว่างการพัฒนา <a href="app.html">ลองแอปโหมดสาธิต</a></p></div>
+<div><h2>ข้อควรระวัง</h2><ul><li>ห้ามเปิดฝาครอบหรือแตะสายไฟด้านในขณะเสียบปลั๊ก</li><li>ระวังความร้อนบริเวณช่องใส่หลอด</li><li>อย่าให้ของเหลวหกใส่เครื่อง</li><li>ไม่เปิดหลอดหลังทำปฏิกิริยา เพื่อลดการปนเปื้อน</li></ul></div>
+</div></section>
+<footer class="band" style="background:var(--pink)"><div class="in"><h3>เครื่องนี้เป็นต้นแบบโครงงาน</h3><p>ใช้เพื่อการศึกษาเท่านั้น ห้ามใช้ผลแทนการวินิจฉัยของแพทย์ หากมีไข้หลังเข้าพื้นที่เสี่ยงมาลาเรีย ให้รีบไปตรวจที่สถานพยาบาล</p></div></footer>
+</body></html>
